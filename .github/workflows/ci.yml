@@ -1,0 +1,38 @@
+name: CI
+
+# Runs only on the upstream framework repository (marked as a GitHub Template) or when a
+# maintainer opts in via the repository variable ENDLEAF_UPSTREAM_CI=true.
+# Personal vaults created with "Use this template" skip CI automatically, so private
+# notes are never processed by Actions and no Actions minutes are consumed.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    if: ${{ github.event.repository.is_template == true || vars.ENDLEAF_UPSTREAM_CI == 'true' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Secret & PII scan (tracked files)
+        run: python -X utf8 framework/core/vault.py scan-secrets
+
+      - name: Run full endleaf selftest and integration suite
+        run: python -X utf8 framework/core/vault.py selftest

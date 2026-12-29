@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "framework": {
+    "version": "0.1.0",
+    "upstream_repo": "RyeKid/endleaf",
+    "applied_migrations": []
+  },
+  "user": {
+    "name": "Alex",
+    "timezone": "UTC",
+    "utc_offset_hours": 0
+  },
+  "assistant": {
+    "name": "Sloane",
+    "preset": "sloane"
+  },
+  "onboarding": {
+    "status": "pending",
+    "completed_at": ""
+  },
+  "workspace": {
+    "name": "endleaf",
+    "l0_soft_cap_bytes": 6144,
+    "l0_hard_cap_bytes": 24000,
+    "card_soft_cap_bytes": 30720,
+    "now_soft_cap_chars": 2000,
+    "soul_soft_cap_chars": 1500,
+    "preferences_soft_cap_chars": 1800,
+    "dynamic_fact_stale_days": 60
+  },
+  "ides": {
+    "enabled": [
+      "antigravity",
+      "claude-code",
+      "codex",
+      "workbuddy",
+      "cursor",
+      "doubao-work"
+    ],
+    "python_command": "python3",
+    "workbuddy_dir": ".codebuddy",
+    "transcript_dirs": []
+  },
+  "sync": {
+    "core_push_files": [
+      ".agents/SOUL.md",
+      "01_index/NOW.md",
+      "02_profile/preferences.md"
+    ],
+    "core_required_files": [
+      ".agents/SOUL.md",
+      "01_index/NOW.md"
+    ],
+    "ring_max_total": 24,
+    "ring_max_per_conv": 4
+  },
+  "providers": []
+}

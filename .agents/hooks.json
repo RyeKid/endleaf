@@ -1,0 +1,29 @@
+{
+  "session-context-loader": {
+    "enabled": true,
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python -X utf8 ../framework/core/hook_runner.py --ide antigravity --event session_start",
+        "timeout": 5
+      }
+    ]
+  },
+  "cross-session-delta-sync": {
+    "enabled": true,
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python -X utf8 ../framework/core/hook_runner.py --ide antigravity --event pre_turn",
+        "timeout": 5
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python -X utf8 ../framework/core/hook_runner.py --ide antigravity --event stop",
+        "timeout": 5
+      }
+    ]
+  }
+}

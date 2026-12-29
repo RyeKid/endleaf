@@ -1,0 +1,14 @@
+---
+description: Core Personal Agent OS protocol and cross-session delta check for endleaf
+alwaysApply: true
+---
+
+# endleaf Workspace Contract
+
+1. Follow `AGENTS.md` at the workspace root as the authoritative L0 operating manual.
+2. Read `.agents/SOUL.md` and `01_index/NOW.md` if session startup context was not injected.
+3. **Cross-Session Delta Check**: Because Cursor's `beforeSubmitPrompt` hook cannot inject
+   mid-turn context directly, external changes from other tabs/IDEs are written to this
+   tab's isolated file named in `[Cursor Session Delta File]` (under `data/cursor_deltas/<session_id>.md`,
+   defaulting to `data/cursor_deltas/default.md`). Whenever that file exists and is non-empty, read it
+   before replying so parallel tabs never rely on stale memory or overwrite each other.

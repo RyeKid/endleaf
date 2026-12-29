@@ -1,0 +1,44 @@
+# Python & OS artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.DS_Store
+Thumbs.db
+nul
+
+# Local user configuration & secrets (never commit)
+agent_os.json
+.env
+*.env
+*.pem
+*.key
+
+# Disposable local SQLite indexes, databases & WAL/SHM files
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/**/*.db
+data/**/*.db-wal
+data/**/*.db-shm
+
+# Ephemeral runtime hook state & cross-session buffers
+data/session_watermarks.json
+data/memory_guard.json
+data/recent_turns_ring.json
+data/.cursor_delta.md
+data/cursor_deltas/
+data/events.jsonl
+data/events_archive/
+data/onboarding_nudges.json
+data/skill_bundles/
+data/*.lock
+data/.*.lock
+
+# Raw inbox files & large binary attachments
+00_inbox/*
+!00_inbox/README.md
+07_archive/media/
+07_archive/attachments/
+*.zip
