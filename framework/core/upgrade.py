@@ -48,6 +48,7 @@ AGENTS_END = "<!-- endleaf:framework:end -->"
 SAFE_METADATA_FILES: tuple[str, ...] = (
     "agent_os.example.json",
     ".github/workflows/ci.yml",
+    ".github/workflows/ci-macos.yml",
     "LICENSE",
 )
 COMMIT_STAGE_PATHS: tuple[str, ...] = (

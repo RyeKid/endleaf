@@ -1,0 +1,35 @@
+name: CI (macOS)
+
+# Dedicated macOS runner check kept separate from the main push CI so GitHub's
+# hosted macOS arm64 pool capacity crunches never mark main commits red.
+# Private vaults created from this template skip Actions automatically.
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Weekly off-peak check (Sunday 04:00 UTC)
+    - cron: "0 4 * * 0"
+
+concurrency:
+  group: ci-macos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-macos:
+    if: ${{ github.event.repository.is_template == true || vars.ENDLEAF_UPSTREAM_CI == 'true' }}
+    timeout-minutes: 20
+    runs-on: macos-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Secret & PII scan (tracked files)
+        run: python -X utf8 framework/core/vault.py scan-secrets
+
+      - name: Run full endleaf selftest and integration suite
+        run: python -X utf8 framework/core/vault.py selftest
